@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a3a">
+<title>CEPCOM | საინვესტიციო პრეზენტაცია</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101a3a;--blue:#4778ff;--pink:#f27bbd;--ink:#17213d;--muted:#68728b;--paper:#f7f8fc;--line:rgba(23,33,61,.11);--shadow:0 22px 70px rgba(23,33,61,.13)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:"Noto Sans Georgian","Manrope",sans-serif;background:var(--navy);color:var(--ink)}button{font:inherit;cursor:pointer}
+.deck{position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper)}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,6.5vw,88px) clamp(26px,8.5vw,124px);opacity:0;visibility:hidden;transform:translateX(50px) scale(.985);transition:opacity .48s ease,transform .62s cubic-bezier(.2,.75,.2,1),visibility .48s;background:var(--paper);overflow:auto}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1);z-index:2}.slide.exit-left{transform:translateX(-50px) scale(.985)}
+.slide.dark{background:var(--navy);color:#fff}.slide.cover{background:radial-gradient(circle at 85% 15%,rgba(242,123,189,.25),transparent 28%),radial-gradient(circle at 12% 90%,rgba(71,120,255,.3),transparent 35%),linear-gradient(130deg,#0d1735,#1b2b59);color:white}
+.kicker{font:800 11px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:17px}.dark .kicker,.cover .kicker{color:#a9bdff}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(40px,6.5vw,82px);line-height:1.06;letter-spacing:-.045em;margin-bottom:20px;font-weight:800}
+h2{font-size:clamp(29px,4vw,53px);line-height:1.14;letter-spacing:-.035em;margin-bottom:20px;font-weight:800;max-width:1000px}
+h3{font-size:clamp(16px,1.7vw,21px);line-height:1.3;margin-bottom:9px}
+.lead{font-size:clamp(16px,1.8vw,22px);line-height:1.65;color:var(--muted);max-width:850px}.dark .lead,.cover .lead{color:rgba(255,255,255,.73)}
+.accent{color:var(--pink)}.blue{color:var(--blue)}.content{position:relative;z-index:1;max-width:1200px;width:100%}
+.brand{font:800 23px Manrope,sans-serif;letter-spacing:.2em;margin-bottom:clamp(28px,6vh,68px)}.brand span,.end-mark span{color:var(--pink)}
+.cover h1{max-width:760px}.cover .tagline{font-size:clamp(17px,2.1vw,26px);line-height:1.55;max-width:700px;color:rgba(255,255,255,.84)}
+.cover .meta{margin-top:clamp(32px,6vh,65px);font:700 11px Manrope,sans-serif;letter-spacing:.13em;color:#bdc9e9}
+.cover-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.hero-photo{position:relative;border-radius:30px;overflow:hidden;min-height:330px;box-shadow:0 30px 70px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2)}
+.hero-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 35%,rgba(16,26,58,.48))}
+.hero-tag{position:absolute;z-index:2;bottom:18px;left:18px;background:rgba(16,26,58,.76);backdrop-filter:blur(10px);padding:11px 15px;border-radius:13px;font-size:12px;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:24px;max-width:1050px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(17px,2vw,25px);box-shadow:0 8px 28px rgba(23,33,61,.045);transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(71,120,255,.32)}
+.dark .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);box-shadow:none;color:white}.card p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}.dark .card p{color:rgba(255,255,255,.68)}
+.num{font:800 12px Manrope,sans-serif;color:var(--blue);letter-spacing:.12em;margin-bottom:14px}.dark .num{color:#a9bdff}
+.pill{display:inline-flex;border:1px solid rgba(71,120,255,.22);background:rgba(71,120,255,.08);color:var(--blue);border-radius:99px;padding:8px 12px;font-size:11px;font-weight:700;margin:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.photo-panel{position:relative;min-height:300px;border-radius:25px;overflow:hidden;background:#e9efff;box-shadow:var(--shadow)}.photo-panel img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.photo-panel .photo-caption{position:absolute;bottom:14px;left:14px;right:14px;padding:13px 15px;border-radius:14px;background:rgba(16,26,58,.78);color:white;font-size:12px;backdrop-filter:blur(10px)}
+.mock-window{background:white;border:1px solid #e6e9f2;border-radius:16px;box-shadow:0 20px 50px rgba(34,54,110,.12);padding:18px;width:100%;max-width:440px;margin:auto}
+.mock-top{display:flex;gap:6px;margin-bottom:16px}.dot{width:7px;height:7px;border-radius:50%;background:#d4d9e8}.mock-logo{font:800 12px Manrope,sans-serif;letter-spacing:.16em;color:#26365f;margin-bottom:15px}
+.mock-line{height:8px;border-radius:20px;background:#edf0f7;margin:9px 0}.mock-line.short{width:58%}.mock-line.mid{width:78%}.mock-chip{display:inline-block;width:28%;height:34px;border-radius:8px;background:#edf2ff;margin:9px 2% 0 0}.mock-chip.pink{background:#ffedf6}
+.quote{font-size:clamp(23px,3.3vw,41px);line-height:1.42;font-weight:700;max-width:950px;letter-spacing:-.025em}.quote em{font-style:normal;color:var(--pink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px;max-width:1100px}.step{border-top:3px solid var(--blue);padding:17px 14px 0;cursor:pointer;transition:.2s}.step:nth-child(2){border-color:var(--pink)}.step:nth-child(3){border-color:#9c8cff}.step:nth-child(4){border-color:#59b7d9}.step.selected{background:rgba(71,120,255,.07);border-radius:12px;padding:17px 14px 12px}.step b{font:800 11px Manrope;color:var(--muted);letter-spacing:.1em}.step h3{margin-top:12px}.step p{font-size:12px;line-height:1.6;color:var(--muted)}
+.interactive-panel{margin-top:18px;padding:17px 20px;background:rgba(71,120,255,.07);border:1px solid rgba(71,120,255,.16);border-radius:15px;max-width:850px;font-size:13px;line-height:1.65}
+.tab-row{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 15px;border-radius:99px;font-size:12px;font-weight:700}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.dark .tab{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#d7def1}.dark .tab.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.bar-row{display:flex;align-items:center;gap:12px;margin:17px 0}.bar-label{width:145px;font-size:11px;color:var(--muted)}.bar{height:10px;flex:1;border-radius:20px;background:#edf0f7;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--blue),#91aaff)}.fill.pink{background:linear-gradient(90deg,var(--pink),#ffb7dc)}
+.metric{font:800 clamp(29px,4vw,49px) Manrope;color:var(--blue);margin-bottom:6px}.dark .metric{color:#b9caff}
+.budget-list{display:grid;gap:10px;max-width:900px;margin-top:20px}.budget-item{display:grid;grid-template-columns:1fr 1.5fr auto;gap:14px;align-items:center;padding:13px 16px;background:white;border:1px solid var(--line);border-radius:13px;font-size:12px}.budget-item .line{height:7px;background:#edf0f7;border-radius:20px;overflow:hidden}.budget-item .line span{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--blue),var(--pink));border-radius:20px}
+.range-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:15px}.range-wrap input{width:100%;accent-color:var(--blue)}.range-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted)}.range-value{font:800 25px Manrope;color:var(--blue)}
+.footer-note{font-size:11px;color:var(--muted);margin-top:16px}.dark .footer-note{color:rgba(255,255,255,.5)}
+.end-mark{font:800 clamp(30px,5vw,58px) Manrope;letter-spacing:.2em;color:white}
+.progress{position:fixed;z-index:30;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--pink));width:0;transition:width .4s}
+.controls{position:fixed;z-index:40;bottom:22px;right:clamp(15px,4vw,45px);display:flex;align-items:center;gap:8px}.navbtn{border:1px solid rgba(255,255,255,.2);background:rgba(16,26,58,.9);color:white;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:.2s}.navbtn:hover{transform:translateY(-2px);background:var(--blue)}.navbtn:disabled{opacity:.35;cursor:not-allowed;transform:none}.counter{font:700 11px Manrope;color:white;background:rgba(16,26,58,.8);padding:11px 13px;border-radius:99px;min-width:66px;text-align:center}
+.hint{position:fixed;z-index:35;left:clamp(15px,4vw,45px);bottom:35px;color:#8b95ad;font:700 10px Manrope;letter-spacing:.05em}
+.toolbtn{position:fixed;z-index:41;top:20px;right:22px;border:1px solid rgba(255,255,255,.24);background:rgba(16,26,58,.84);color:white;border-radius:99px;padding:9px 13px;font-size:11px;font-weight:700;backdrop-filter:blur(10px)}
+.overview{position:fixed;z-index:60;inset:0;background:rgba(8,15,36,.94);backdrop-filter:blur(15px);display:none;padding:55px 5vw 35px;overflow:auto;color:white}.overview.open{display:block}.overview h2{font-size:25px;margin-bottom:20px}.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.overview-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:16px;text-align:left;color:white;min-height:88px}.overview-item span{display:block;color:#aebce4;font:700 10px Manrope;margin-bottom:8px}.overview-item strong{font-size:12px;line-height:1.4}.close-overview{position:fixed;top:16px;right:20px;border:0;border-radius:50%;width:38px;height:38px;background:var(--pink);color:white;font-size:20px}
+.dots{display:flex;gap:6px;margin-top:25px}.dots i{width:7px;height:7px;border-radius:50%;background:#d6dced}.dots i:nth-child(2){background:var(--pink)}
+@media(max-width:760px){.slide{padding:52px 24px 95px}.grid,.grid.three{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px;border-radius:15px}.steps{grid-template-columns:1fr 1fr;gap:14px}.split,.cover-layout{grid-template-columns:1fr;gap:20px}.hero-photo{min-height:210px;max-height:260px}.photo-panel{min-height:210px}.overview-grid{grid-template-columns:repeat(2,1fr)}.hint{display:none}.budget-item{grid-template-columns:1fr auto}.budget-item .line{grid-column:1/-1;grid-row:2}}
+@media(max-width:430px){.grid,.grid.three{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:48px}.slide.cover{justify-content:center}.controls{bottom:13px;right:13px}.navbtn{width:38px;height:38px}.toolbtn{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head>
+<body><main class="deck" id="deck"><div class="progress" id="progress"></div>
+
+<section class="slide cover active">
+ <div class="content cover-layout">
+  <div><div class="brand">CEP<span>COM</span></div><div class="kicker">საინვესტიციო პრეზენტაცია</div>
+   <h1>შესაძლებლობები<br><span class="accent">ერთ სივრცეში.</span></h1>
+   <p class="tagline">აღმოვაჩინოთ ჩვენთვის საინტერესო შესაძლებლობები მარტივად და კომფორტულად.</p>
+   <div class="meta">YOUTH • OPPORTUNITIES • DEVELOPMENT</div></div>
+  <div class="hero-photo"><img src="assets/hero-students.jpg" alt="ახალგაზრდები ერთად მუშაობენ ლეპტოპთან"><div class="hero-tag">აღმოაჩინე შენი შემდეგი შესაძლებლობა</div></div>
+ </div>
+</section>
+
+<section class="slide"><div class="content">
+ <div class="kicker">01 / გამოწვევა</div><h2>შესაძლებლობები არსებობს.<br><span class="blue">მათი აღმოჩენა ყოველთვის მარტივი არ არის.</span></h2>
+ <p class="lead">ახალგაზრდებს ხშირად უწევთ ინფორმაციის სხვადასხვა წყაროში ძიება — პროგრამების, კონკურსების, სტიპენდიებისა და განვითარების გზების ერთმანეთისგან დამოუკიდებლად მოძებნა.</p>
+ <div class="grid three">
+  <div class="card"><div class="num">01</div><h3>გაფანტული ინფორმაცია</h3><p>საჭირო განცხადებები სხვადასხვა ვებსაიტსა და სოციალურ არხზეა განაწილებული.</p></div>
+  <div class="card"><div class="num">02</div><h3>დროის დაკარგვა</h3><p>შესაბამისი შესაძლებლობის მოძებნა და პირობების შედარება დიდ დროს მოითხოვს.</p></div>
+  <div class="card"><div class="num">03</div><h3>მოუმზადებლობა</h3><p>ხშირად ახალგაზრდებს სჭირდებათ დახმარება განაცხადისა და CV-ის მომზადებაშიც.</p></div>
+ </div></div></section>
+
+<section class="slide dark"><div class="content">
+ <div class="kicker">02 / ჩვენი გადაწყვეტა</div><p class="quote">CEPCOM ქმნის ერთ სივრცეს, სადაც ახალგაზრდებს შეუძლიათ <em>აღმოაჩინონ, შეარჩიონ და გამოიყენონ</em> მათთვის საინტერესო შესაძლებლობები.</p>
+ <div class="dots"><i></i><i></i><i></i></div><p class="lead" style="margin-top:24px">ჩვენი მიზანია, შესაძლებლობებზე წვდომა გავხადოთ უფრო მარტივი, ორგანიზებული და კომფორტული.</p>
+ <div class="grid three"><div class="card"><h3>აღმოჩენა</h3><p>მრავალფეროვანი შესაძლებლობები ერთ სივრცეში.</p></div><div class="card"><h3>შერჩევა</h3><p>ინტერესებისა და საჭიროებების მიხედვით.</p></div><div class="card"><h3>განვითარება</h3><p>შემდეგი ნაბიჯისთვის საჭირო ხელსაწყოები.</p></div></div>
+ </div></section>
+
+<section class="slide"><div class="content split">
+ <div><div class="kicker">03 / პროდუქტი</div><h2>როგორ მუშაობს <span class="blue">CEPCOM?</span></h2><p class="lead">მომხმარებელი ქმნის პროფილს, ირჩევს მის ინტერესებს და ერთ სივრცეში ეცნობა მისთვის შესაბამის შესაძლებლობებს.</p>
+ <div class="pill">მარტივი რეგისტრაცია</div><div class="pill">ინტერესებზე მორგება</div><div class="pill">შესაძლებლობების ძიება</div></div>
+ <div class="photo-panel"><img src="assets/product-device.jpg" alt="პლატფორმის მოწყობილობის ვიზუალური კონცეფცია"><div class="photo-caption">CEPCOM — ხელმისაწვდომი სხვადასხვა მოწყობილობიდან</div></div>
+ </div></section>
+
+<section class="slide"><div class="content"><div class="kicker">04 / მომხმარებლის გზა</div><h2>ოთხი ნაბიჯი <span class="blue">შესაძლებლობამდე.</span></h2>
+ <div class="steps" id="journey">
+  <div class="step selected" data-detail="ანგარიშის შექმნის შემდეგ მომხმარებელს შეუძლია საკუთარი პროფილის შევსება."><b>STEP 01</b><h3>რეგისტრაცია</h3><p>ქმნის საკუთარ ანგარიშს.</p></div>
+  <div class="step" data-detail="მომხმარებელი ირჩევს მისთვის საინტერესო სფეროებს, ასაკობრივ კატეგორიასა და მიმართულებებს."><b>STEP 02</b><h3>ინტერესები</h3><p>ირჩევს მისთვის მნიშვნელოვან სფეროებს.</p></div>
+  <div class="step" data-detail="შესაძლებლობების კატალოგში მომხმარებელი ათვალიერებს პროგრამებს, კონკურსებსა და სხვა შეთავაზებებს."><b>STEP 03</b><h3>აღმოჩენა</h3><p>ათვალიერებს შესაბამის შესაძლებლობებს.</p></div>
+  <div class="step" data-detail="დამატებითი ხელსაწყოები ეხმარება მომხმარებელს მომდევნო ნაბიჯისთვის მომზადებაში."><b>STEP 04</b><h3>მომზადება</h3><p>იყენებს პლატფორმის ხელსაწყოებს.</p></div>
+ </div><div class="interactive-panel" id="journeyDetail">ანგარიშის შექმნის შემდეგ მომხმარებელს შეუძლია საკუთარი პროფილის შევსება.</div>
+ </div></section>
+
+<section class="slide"><div class="content"><div class="kicker">05 / ძირითადი ფუნქციები</div><h2>ერთ პლატფორმაზე — <span class="blue">მეტი შესაძლებლობა.</span></h2>
+ <div class="grid">
+  <div class="card"><div class="num">01</div><h3>შესაძლებლობების კატალოგი</h3><p>პროგრამები, კონკურსები, სტიპენდიები, ღონისძიებები და სხვა განვითარების შესაძლებლობები.</p></div>
+  <div class="card"><div class="num">02</div><h3>პერსონალიზებული გამოცდილება</h3><p>ინტერესებისა და ასაკობრივი კატეგორიების მიხედვით ინფორმაციის მოძიება.</p></div>
+  <div class="card"><div class="num">03</div><h3>CV Builder</h3><p>CV-ის შექმნისა და მორგების შესაძლებლობა სხვადასხვა საჭიროებისთვის.</p></div>
+  <div class="card"><div class="num">04</div><h3>ქართული და ინგლისური</h3><p>პლატფორმის გამოყენება ორ ენაზე, უფრო ფართო აუდიტორიისთვის.</p></div>
+ </div></div></section>
+
+<section class="slide dark"><div class="content split">
+ <div><div class="kicker">06 / ბიზნესმოდელი</div><h2>ხელმისაწვდომი ყველასთვის.<br><span class="accent">განვითარებადი ბიზნესმოდელით.</span></h2>
+ <p class="lead">აირჩიე პაკეტი და ნახე, როგორ შეიძლება განსხვავდებოდეს მომხმარებლის გამოცდილება.</p>
+ <div class="tab-row" id="planTabs"><button class="tab active" data-plan="free">FREE</button><button class="tab" data-plan="premium">PREMIUM</button></div>
+ <div class="interactive-panel" id="planInfo" style="color:#e7ebf7;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)">ძირითადი ფუნქციები და შესაძლებლობების მოძიება მომხმარებლებისთვის.</div>
+ </div>
+ <div class="photo-panel"><img src="assets/young-woman.jpg" alt="ახალგაზრდა ქალი ტელეფონით"><div class="photo-caption">მომხმარებლისთვის მარტივი და მოქნილი გამოცდილება</div></div>
+ </div></section>
+
+<section class="slide"><div class="content"><div class="kicker">07 / სამიზნე აუდიტორია</div><h2>ვისთვის იქმნება <span class="blue">CEPCOM?</span></h2>
+ <div class="tab-row" id="audienceTabs"><button class="tab active" data-audience="students">მოსწავლეები</button><button class="tab" data-audience="uni">სტუდენტები</button><button class="tab" data-audience="young">ახალგაზრდა პროფესიონალები</button></div>
+ <div class="split"><div class="card" id="audienceInfo"><div class="metric">01</div><h3>მოსწავლეები</h3><p>სკოლის მოსწავლეები, რომლებიც ეძებენ ახალ გამოცდილებას, საგანმანათლებლო პროგრამებსა და ახალგაზრდულ პროექტებს.</p></div>
+ <div class="photo-panel"><img src="assets/hero-students.jpg" alt="ახალგაზრდები სწავლობენ და თანამშრომლობენ"></div></div>
+ </div></section>
+
+<section class="slide"><div class="content split"><div><div class="kicker">08 / მომხმარებლების მოზიდვა</div>
+ <h2>როგორ მივაღწევთ <span class="blue">აუდიტორიამდე?</span></h2><p class="lead">ზრდის სტრატეგია დაეფუძნება ახალგაზრდულ საზოგადოებებთან პირდაპირ კავშირს და პარტნიორულ ქსელს.</p>
+ <div class="pill">სოციალური მედია</div><div class="pill">სკოლები</div><div class="pill">უნივერსიტეტები</div><div class="pill">პარტნიორები</div>
+ </div><div class="card"><div class="bar-row"><div class="bar-label">სოციალური მედია</div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+ <div class="bar-row"><div class="bar-label">სკოლები და უნივერსიტეტები</div><div class="bar"><div class="fill pink" style="width:76%"></div></div></div>
+ <div class="bar-row"><div class="bar-label">პარტნიორი ორგანიზაციები</div><div class="bar"><div class="fill" style="width:68%"></div></div></div>
+ <div class="bar-row"><div class="bar-label">მომხმარებლის რეკომენდაცია</div><div class="bar"><div class="fill pink" style="width:58%"></div></div></div>
+ <p class="footer-note">ზოლები სტრატეგიის საილუსტრაციო პრიორიტეტებია და არა დადასტურებული შედეგები.</p></div></div></section>
+
+<section class="slide"><div class="content"><div class="kicker">09 / კონკურენტული უპირატესობა</div><h2>რატომ <span class="blue">CEPCOM?</span></h2>
+ <div class="grid"><div class="card"><h3>ერთიანი სივრცე</h3><p>სხვადასხვა მიმართულების შესაძლებლობების ერთ პლატფორმაზე თავმოყრა.</p></div><div class="card"><h3>ახალგაზრდებზე ორიენტაცია</h3><p>მომხმარებლის ინტერესებსა და საჭიროებებზე მორგებული მიდგომა.</p></div><div class="card"><h3>მეტი, ვიდრე კატალოგი</h3><p>შესაძლებლობების მოძიებასთან ერთად — განაცხადისთვის მოსამზადებელი ხელსაწყოები.</p></div><div class="card"><h3>განვითარების პოტენციალი</h3><p>ახალი ფუნქციების, პარტნიორებისა და კატეგორიების ეტაპობრივი დამატება.</p></div></div>
+ <p class="footer-note">კონკურენტების საბოლოო შედარება უნდა დაეფუძნოს ბაზრის ცალკე კვლევას.</p></div></section>
+
+<section class="slide dark"><div class="content"><div class="kicker">10 / განვითარების გეგმა</div><h2>იდეიდან — <span class="accent">მასშტაბირებად პლატფორმამდე.</span></h2>
+ <div class="steps" id="roadmap">
+  <div class="step selected" data-detail="პირველ ეტაპზე სრულდება ძირითადი ფუნქციების გამართვა, ტესტირება და პლატფორმის წარდგენა."><b>PHASE 01</b><h3>გაშვება</h3><p>ძირითადი ფუნქციების გამართვა.</p></div>
+  <div class="step" data-detail="პირველი მომხმარებლებისგან მიღებული უკუკავშირი გამოიყენება პლატფორმის გასაუმჯობესებლად."><b>PHASE 02</b><h3>მომხმარებლები</h3><p>უკუკავშირი და გაუმჯობესება.</p></div>
+  <div class="step" data-detail="საგანმანათლებლო და ახალგაზრდულ ორგანიზაციებთან პარტნიორული ქსელის განვითარება."><b>PHASE 03</b><h3>პარტნიორობა</h3><p>თანამშრომლობის გაფართოება.</p></div>
+  <div class="step" data-detail="ახალი ფუნქციების, კატეგორიებისა და აუდიტორიების ეტაპობრივი დამატება."><b>PHASE 04</b><h3>მასშტაბირება</h3><p>ახალი ბაზრები და ფუნქციები.</p></div>
+ </div><div class="interactive-panel" id="roadmapDetail" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#e8edfa">პირველ ეტაპზე სრულდება ძირითადი ფუნქციების გამართვა, ტესტირება და პლატფორმის წარდგენა.</div>
+ </div></section>
+
+<section class="slide"><div class="content"><div class="kicker">11 / რესურსები და ბიუჯეტი</div><h2>რა არის საჭირო <span class="blue">განვითარებისთვის?</span></h2>
+ <p class="lead">შეცვალე საილუსტრაციო ბიუჯეტი და ნახე, როგორ ნაწილდება თანხა სამუშაო კატეგორიებზე.</p>
+ <div class="range-wrap"><div class="range-head"><b>საილუსტრაციო ბიუჯეტი</b><span class="range-value" id="budgetTotal">10,000 ₾</span></div><input id="budgetRange" type="range" min="1000" max="50000" step="500" value="10000"></div>
+ <div class="budget-list">
+  <div class="budget-item"><b>ტექნიკური ინფრასტრუქტურა</b><div class="line"><span style="--w:30%"></span></div><strong id="v1">3,000 ₾</strong></div>
+  <div class="budget-item"><b>პროდუქტის განვითარება</b><div class="line"><span style="--w:35%"></span></div><strong id="v2">3,500 ₾</strong></div>
+  <div class="budget-item"><b>მარკეტინგი</b><div class="line"><span style="--w:20%"></span></div><strong id="v3">2,000 ₾</strong></div>
+  <div class="budget-item"><b>ადამიანური რესურსები</b><div class="line"><span style="--w:15%"></span></div><strong id="v4">1,500 ₾</strong></div>
+ </div><p class="footer-note">ეს არის დემონსტრაციისთვის განკუთვნილი მაგალითი და არა CEPCOM-ის დადასტურებული ხარჯთაღრიცხვა. შეცვალე რეალური ბიუჯეტით.</p>
+ </div></section>
+
+<section class="slide"><div class="content split"><div><div class="kicker">12 / საინვესტიციო მოთხოვნა</div>
+ <h2>თქვენი მხარდაჭერა — <span class="blue">ჩვენი შემდეგი ნაბიჯი.</span></h2><p class="lead">მოზიდული რესურსი მოხმარდება პლატფორმის ტექნიკურ განვითარებას, უსაფრთხოებას, მომხმარებლების მოზიდვასა და მდგრადი ოპერირების უზრუნველყოფას.</p>
+ <div class="pill">ტექნიკური განვითარება</div><div class="pill">ინფრასტრუქტურა</div><div class="pill">მარკეტინგი</div><div class="pill">გუნდი</div></div>
+ <div class="card" style="padding:28px"><div class="num">საინვესტიციო მოთხოვნა</div><h3>მოთხოვნილი თანხა</h3>
+ <input id="askAmount" type="text" value="[შეავსეთ თანხა]" style="width:100%;border:0;border-bottom:2px solid #4778ff;padding:12px 4px;font:800 26px Manrope;color:#4778ff;outline:none;background:transparent">
+ <p style="margin-top:20px">ინვესტიციის ფორმა</p><div class="tab-row" id="fundTabs"><button class="tab active" data-fund="გრანტი">გრანტი</button><button class="tab" data-fund="ინვესტიცია">ინვესტიცია</button><button class="tab" data-fund="პარტნიორობა">პარტნიორობა</button></div><div class="interactive-panel" id="fundInfo">გრანტის მხარდაჭერა პროექტის განვითარების კონკრეტული ეტაპისთვის.</div>
+ </div></div></section>
+
+<section class="slide dark"><div class="content split"><div><div class="kicker">13 / მოსალოდნელი გავლენა</div><h2>ჩვენი მიზანი მხოლოდ პლატფორმის შექმნა არ არის.</h2>
+ <p class="quote">ჩვენ გვინდა, რომ ახალგაზრდებისთვის <em>შესაძლებლობების აღმოჩენა</em> გახდეს უფრო მარტივი და ხელმისაწვდომი.</p>
+ <div class="grid"><div class="card"><h3>წვდომა</h3><p>მეტი ინფორმაცია ერთ სივრცეში.</p></div><div class="card"><h3>განვითარება</h3><p>სწავლისა და გამოცდილების ახალი გზები.</p></div></div></div>
+ <div class="photo-panel"><img src="assets/team.jpg" alt="ახალგაზრდების გუნდი ერთად აღნიშნავს წარმატებას"><div class="photo-caption">ერთად მეტი შესაძლებლობისთვის</div></div>
+ </div></section>
+
+<section class="slide cover"><div class="content cover-layout">
+ <div><div class="kicker">ერთად შევქმნათ მეტი შესაძლებლობა</div><div class="end-mark">CEP<span>COM</span></div><h2 style="margin-top:28px;max-width:700px">შესაძლებლობები იწყება <span class="accent">აღმოჩენით.</span></h2><p class="tagline">გმადლობთ ყურადღებისთვის.</p><div class="meta">კონტაქტი: cepcom00@gmail.com</div></div>
+ <div class="hero-photo"><img src="assets/team.jpg" alt="ახალგაზრდების გუნდი"><div class="hero-tag">CEPCOM • Youth Opportunities</div></div>
+ </div></section>
+
+<div class="hint">← → NAVIGATE &nbsp; • &nbsp; SPACE NEXT &nbsp; • &nbsp; F FULLSCREEN</div>
+<button class="toolbtn" id="overviewBtn">▦ სლაიდების მიმოხილვა</button>
+<div class="controls"><button class="navbtn" id="prev" aria-label="წინა სლაიდი">←</button><div class="counter" id="counter">01 / 14</div><button class="navbtn" id="next" aria-label="შემდეგი სლაიდი">→</button></div>
+<div class="overview" id="overview"><button class="close-overview" id="closeOverview">×</button><h2>სლაიდების მიმოხილვა</h2><div class="overview-grid" id="overviewGrid"></div></div>
+</main>
+<script>
+(()=> {
+ const slides=[...document.querySelectorAll('.slide')], progress=document.getElementById('progress'), counter=document.getElementById('counter');
+ const prev=document.getElementById('prev'),next=document.getElementById('next');let current=0,busy=false;
+ function update(){progress.style.width=((current+1)/slides.length*100)+'%';counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=current===0;next.disabled=current===slides.length-1}
+ function show(i){if(busy||i<0||i>=slides.length||i===current)return;busy=true;const old=slides[current],target=slides[i];old.classList.remove('active');if(i>current)old.classList.add('exit-left');target.classList.remove('exit-left');target.classList.add('active');current=i;update();document.getElementById('overview').classList.remove('open');setTimeout(()=>{old.classList.remove('exit-left');busy=false},640)}
+ prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+ document.addEventListener('keydown',e=>{if(document.getElementById('overview').classList.contains('open')){if(e.key==='Escape')document.getElementById('overview').classList.remove('open');return}
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}
+ if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+ if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+ let sx=0;document.addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>55)show(current+(dx<0?1:-1))},{passive:true});
+ const overview=document.getElementById('overview'),grid=document.getElementById('overviewGrid');
+ slides.forEach((s,i)=>{let b=document.createElement('button');b.className='overview-item';let title=s.querySelector('h1,h2')?.innerText.replace(/\n/g,' ')||'CEPCOM';b.innerHTML='<span>SLIDE '+String(i+1).padStart(2,'0')+'</span><strong></strong>';b.querySelector('strong').textContent=title;b.onclick=()=>show(i);grid.appendChild(b)});
+ document.getElementById('overviewBtn').onclick=()=>overview.classList.add('open');document.getElementById('closeOverview').onclick=()=>overview.classList.remove('open');
+ function activateCards(containerId,detailId){let root=document.getElementById(containerId),detail=document.getElementById(detailId);if(!root||!detail)return;root.querySelectorAll('.step').forEach(el=>el.addEventListener('click',()=>{root.querySelectorAll('.step').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');detail.textContent=el.dataset.detail}))}
+ activateCards('journey','journeyDetail');activateCards('roadmap','roadmapDetail');
+ document.querySelectorAll('#planTabs .tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('#planTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('planInfo').textContent=btn.dataset.plan==='free'?'ძირითადი ფუნქციები და შესაძლებლობების მოძიება მომხმარებლებისთვის.':'დამატებითი ფუნქციები, გაფართოებული ხელსაწყოები და მეტი მოქნილობა. კონკრეტული Premium პაკეტი განისაზღვრება საბოლოო პროდუქტით.'});
+ const audiences={students:['01','მოსწავლეები','სკოლის მოსწავლეები, რომლებიც ეძებენ ახალ გამოცდილებას, საგანმანათლებლო პროგრამებსა და ახალგაზრდულ პროექტებს.'],uni:['02','სტუდენტები','სტუდენტები, რომლებსაც სურთ ცოდნის გაღრმავება, სტიპენდიების მოძიება და პრაქტიკული გამოცდილების მიღება.'],young:['03','ახალგაზრდა პროფესიონალები','ახალგაზრდები, რომლებიც ეძებენ კარიერული განვითარების ახალ გზებს, ტრენინგებსა და პროფესიულ შესაძლებლობებს.']};
+ document.querySelectorAll('#audienceTabs .tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('#audienceTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');let a=audiences[btn.dataset.audience];document.getElementById('audienceInfo').innerHTML='<div class="metric">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p>'});
+ document.querySelectorAll('#fundTabs .tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('#fundTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');let f=btn.dataset.fund;document.getElementById('fundInfo').textContent=f==='გრანტი'?'გრანტის მხარდაჭერა პროექტის განვითარების კონკრეტული ეტაპისთვის.':f==='ინვესტიცია'?'ინვესტიცია შეთანხმებული პირობებითა და პროექტის ზრდის პოტენციალის გათვალისწინებით.':'პარტნიორობა რესურსების, გამოცდილებისა და აუდიტორიასთან წვდომის გასაზიარებლად.'});
+ const range=document.getElementById('budgetRange');function money(n){return Math.round(n).toLocaleString('en-US')+' ₾'}function calc(){let n=+range.value;document.getElementById('budgetTotal').textContent=money(n);[.30,.35,.20,.15].forEach((p,i)=>document.getElementById('v'+(i+1)).textContent=money(n*p))}range.addEventListener('input',calc);
+ update();
+})();
+</script></body></html>
